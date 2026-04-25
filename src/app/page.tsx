@@ -1,65 +1,198 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  Filter,
+  Lock,
+  PieChart,
+  Sparkles,
+  Wallet,
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export default function Home() {
+export default function PaginaInicial() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-1 flex-col bg-background">
+      <Cabecalho />
+      <main className="flex flex-1 flex-col">
+        <SecaoHero />
+        <SecaoRecursos />
+        <SecaoCTA />
+      </main>
+      <Rodape />
+    </div>
+  );
+}
+
+function Cabecalho() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+            <Wallet className="h-5 w-5" />
+          </span>
+          <span className="text-xl font-semibold tracking-tight">Toma</span>
+        </Link>
+        <nav className="flex items-center gap-2">
+          <Link
+            href="/login"
+            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+          >
+            Entrar
+          </Link>
+          <Link
+            href="/cadastro"
+            className={cn(buttonVariants({ size: "sm" }))}
+          >
+            Criar conta
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function SecaoHero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(16,185,129,0.10),transparent_70%)]"
+      />
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-20 text-center sm:py-28">
+        <span className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
+          <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+          Simples, visual e em português
+        </span>
+        <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+          Controle suas finanças com{" "}
+          <span className="text-emerald-600">clareza</span>.
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+          Registre receitas e despesas, organize por categoria e veja o seu
+          saldo do mês de forma visual. Sem planilhas, sem complicação.
+        </p>
+        <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+          <Link
+            href="/cadastro"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "group h-11 px-6 text-base"
+            )}
+          >
+            Começar agora
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            href="/login"
+            className={cn(
+              buttonVariants({ size: "lg", variant: "ghost" }),
+              "h-11 px-6 text-base"
+            )}
+          >
+            Já tenho conta
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const recursos = [
+  {
+    icone: BarChart3,
+    titulo: "Dashboard claro",
+    descricao:
+      "Veja receita total, despesa total e saldo do mês em cards de fácil leitura.",
+  },
+  {
+    icone: PieChart,
+    titulo: "Gráfico por categoria",
+    descricao:
+      "Entenda para onde está indo seu dinheiro com um gráfico de pizza interativo.",
+  },
+  {
+    icone: Filter,
+    titulo: "Busca e filtros",
+    descricao:
+      "Filtre por mês, categoria ou busque transações pela descrição em segundos.",
+  },
+  {
+    icone: Lock,
+    titulo: "Seus dados, seus",
+    descricao:
+      "Autenticação segura com Supabase. Cada usuário só vê suas próprias transações.",
+  },
+];
+
+function SecaoRecursos() {
+  return (
+    <section className="border-t bg-muted/30">
+      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Tudo o que você precisa para se organizar
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Um conjunto enxuto de funcionalidades, pensado para quem quer
+            começar a controlar o dinheiro hoje mesmo.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {recursos.map((r) => (
+            <article
+              key={r.titulo}
+              className="rounded-xl border bg-background p-6 transition-shadow hover:shadow-sm"
+            >
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                <r.icone className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 font-medium">{r.titulo}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{r.descricao}</p>
+            </article>
+          ))}
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+  );
+}
+
+function SecaoCTA() {
+  return (
+    <section className="border-t">
+      <div className="mx-auto w-full max-w-4xl px-4 py-20 text-center sm:py-24">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Pronto para tomar controle do seu dinheiro?
+        </h2>
+        <p className="mt-4 text-muted-foreground">
+          Crie sua conta gratuita em segundos. Sem cartão de crédito.
+        </p>
+        <div className="mt-8">
+          <Link
+            href="/cadastro"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-11 px-6 text-base"
+            )}
+          >
+            Criar minha conta
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Rodape() {
+  return (
+    <footer className="border-t">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row">
+        <p>© {new Date().getFullYear()} Toma. Todos os direitos reservados.</p>
+        <p>Feito com Next.js, Supabase e shadcn/ui.</p>
+      </div>
+    </footer>
   );
 }
