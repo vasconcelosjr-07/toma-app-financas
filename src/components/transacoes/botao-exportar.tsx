@@ -19,13 +19,19 @@ export function BotaoExportar({
   function baixar() {
     if (!transacoes.length) return;
     const cabecalho = ["Data", "Tipo", "Categoria", "Descrição", "Valor"];
-    const linhas = transacoes.map((t) => [
-      t.data,
-      t.tipo,
-      nomeCategoria(t.categoria),
-      t.descricao,
-      t.valor.toFixed(2).replace(".", ","),
-    ]);
+    const linhas = transacoes.map((t) => {
+      const sinal = t.tipo === "despesa" ? -1 : 1;
+      const valorComSinal = (sinal * Number(t.valor))
+        .toFixed(2)
+        .replace(".", ",");
+      return [
+        t.data,
+        t.tipo,
+        nomeCategoria(t.categoria),
+        t.descricao,
+        valorComSinal,
+      ];
+    });
     const csv = [cabecalho, ...linhas]
       .map((linha) => linha.map(escaparCSV).join(";"))
       .join("\n");
