@@ -81,10 +81,37 @@ supabase/
 
 ## 🚢 Deploy na Vercel
 
-1. Faça push deste repositório para o GitHub.
-2. Em [vercel.com](https://vercel.com), importe o repositório.
-3. Em **Environment Variables**, adicione `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` com os valores do seu projeto Supabase.
-4. Clique em **Deploy**.
+### 1. Importe o repositório
+
+Em [vercel.com](https://vercel.com) → **Add New… → Project** e selecione o repositório `toma-app-financas`. A Vercel detecta o Next.js automaticamente — não mude nenhum dos comandos de build.
+
+### 2. Configure as variáveis de ambiente
+
+Em **Environment Variables**, adicione (marque os três ambientes: Production, Preview, Development):
+
+| Nome | Valor |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL do seu projeto Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave `anon public` do Supabase |
+
+> ⚠️ **Nunca** adicione a `service_role key` aqui. Esse projeto não usa, e ela **nunca** deve ir para o frontend — quem coloca uma `service_role` no Vercel a expõe a qualquer pessoa que abrir o DevTools. As chaves `anon` são seguras porque o RLS do banco impede acesso a dados de outros usuários.
+
+### 3. Clique em **Deploy** e copie a URL final
+
+Algo como `https://toma-app-financas.vercel.app`.
+
+### 4. Atualize o Supabase para aceitar a URL da Vercel
+
+Sem isso, **o e-mail de confirmação de cadastro continuará apontando para `localhost:3000`** e o login em produção quebra.
+
+No painel do Supabase → **Authentication → URL Configuration**:
+
+- **Site URL**: cole `https://SEU-APP.vercel.app`
+- **Redirect URLs** (adicione todas):
+  - `https://SEU-APP.vercel.app/**`
+  - `http://localhost:3000/**` (mantém o desenvolvimento local funcionando)
+
+Salve. A partir do próximo cadastro, o link de confirmação no e-mail apontará para a URL correta.
 
 ## 📝 Categorias pré-definidas
 
