@@ -90,8 +90,8 @@ export default async function PaginaTransacoes({ searchParams }: Props) {
                         variant="outline"
                         className={
                           t.tipo === "receita"
-                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                            : "border-rose-200 bg-rose-50 text-rose-700"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-400"
+                            : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-400"
                         }
                       >
                         {t.tipo === "receita" ? "+" : "-"}

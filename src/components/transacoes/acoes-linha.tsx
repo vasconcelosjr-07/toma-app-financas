@@ -125,7 +125,7 @@ function DialogEditarTransacao({
               onClick={() => setTipo("despesa")}
               className={`rounded-md border px-3 py-2 text-sm font-medium transition ${
                 tipo === "despesa"
-                  ? "border-rose-500 bg-rose-50 text-rose-700"
+                  ? "border-rose-500 bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400"
                   : "hover:bg-muted"
               }`}
             >
@@ -136,7 +136,7 @@ function DialogEditarTransacao({
               onClick={() => setTipo("receita")}
               className={`rounded-md border px-3 py-2 text-sm font-medium transition ${
                 tipo === "receita"
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                  ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
                   : "hover:bg-muted"
               }`}
             >

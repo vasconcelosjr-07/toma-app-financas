@@ -38,16 +38,24 @@ export function GraficoCategoria({ dados }: Props) {
             paddingAngle={2}
           >
             {dadosGrafico.map((d, i) => (
-              <Cell key={i} fill={d.cor} stroke="white" strokeWidth={2} />
+              <Cell
+                key={i}
+                fill={d.cor}
+                stroke="var(--card)"
+                strokeWidth={2}
+              />
             ))}
           </Pie>
           <Tooltip
             formatter={(valor) => formatarMoeda(Number(valor))}
             contentStyle={{
               borderRadius: 8,
-              border: "1px solid rgba(0,0,0,0.08)",
+              background: "var(--popover)",
+              color: "var(--popover-foreground)",
+              border: "1px solid var(--border)",
               fontSize: 13,
             }}
+            itemStyle={{ color: "var(--popover-foreground)" }}
           />
         </PieChart>
       </ResponsiveContainer>

@@ -64,8 +64,9 @@ export async function cadastrar(
   if (error) return { erro: traduzirErro(error.message) };
 
   // Se o Supabase exigir confirmação de e-mail, não há sessão criada.
+  // Redireciona para a página de verificação com o e-mail (codificado).
   if (!data.session) {
-    redirect("/login?aviso=confirme-email");
+    redirect(`/cadastro/verificar?email=${encodeURIComponent(email)}`);
   }
 
   revalidatePath("/", "layout");

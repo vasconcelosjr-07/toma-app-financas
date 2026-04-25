@@ -4,6 +4,7 @@ import { LayoutDashboard, ListPlus, LogOut, Wallet } from "lucide-react";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { sair } from "@/app/(auth)/acoes";
 import { Button } from "@/components/ui/button";
+import { BotaoTema } from "@/components/botao-tema";
 
 export default async function LayoutApp({
   children,
@@ -39,10 +40,11 @@ export default async function LayoutApp({
               </NavLink>
             </nav>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="hidden text-sm text-muted-foreground sm:inline">
               {user.email}
             </span>
+            <BotaoTema />
             <form action={sair}>
               <Button type="submit" variant="ghost" size="sm" className="gap-1.5">
                 <LogOut className="h-4 w-4" />

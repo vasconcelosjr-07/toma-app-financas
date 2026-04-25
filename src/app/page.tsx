@@ -9,6 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { BotaoTema } from "@/components/botao-tema";
 import { cn } from "@/lib/utils";
 
 export default function PaginaInicial() {
@@ -36,6 +37,7 @@ function Cabecalho() {
           <span className="text-xl font-semibold tracking-tight">Toma</span>
         </Link>
         <nav className="flex items-center gap-2">
+          <BotaoTema />
           <Link
             href="/login"
             className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
@@ -146,7 +148,7 @@ function SecaoRecursos() {
               key={r.titulo}
               className="rounded-xl border bg-background p-6 transition-shadow hover:shadow-sm"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
                 <r.icone className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-medium">{r.titulo}</h3>

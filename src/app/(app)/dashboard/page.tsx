@@ -121,7 +121,7 @@ export default async function PaginaDashboard({ searchParams }: Props) {
             </div>
             <Link
               href={`/transacoes?ano=${filtro.ano}&mes=${filtro.mes}`}
-              className="text-xs font-medium text-emerald-700 hover:underline"
+              className="text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400"
             >
               Ver todas
             </Link>
@@ -148,8 +148,8 @@ export default async function PaginaDashboard({ searchParams }: Props) {
                       className={cn(
                         "shrink-0 text-sm font-medium tabular-nums",
                         t.tipo === "receita"
-                          ? "text-emerald-700"
-                          : "text-rose-700",
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-rose-700 dark:text-rose-400",
                       )}
                     >
                       {t.tipo === "receita" ? "+" : "-"}
@@ -181,11 +181,11 @@ function CardResumo({
 }) {
   const cores =
     cor === "emerald"
-      ? "bg-emerald-50 text-emerald-700"
-      : "bg-rose-50 text-rose-700";
+      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
+      : "bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400";
 
   return (
-    <Card className={cn(enfase && "ring-1 ring-emerald-200")}>
+    <Card className={cn(enfase && "ring-1 ring-emerald-200 dark:ring-emerald-900")}>
       <CardHeader className="flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {titulo}
@@ -203,7 +203,10 @@ function CardResumo({
         <p
           className={cn(
             "text-2xl font-semibold tabular-nums",
-            enfase && (valor >= 0 ? "text-emerald-700" : "text-rose-700"),
+            enfase &&
+              (valor >= 0
+                ? "text-emerald-700 dark:text-emerald-400"
+                : "text-rose-700 dark:text-rose-400"),
           )}
         >
           {formatarMoeda(valor)}
